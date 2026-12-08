@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe3ee">
+  <title>Para Barbi 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fondo suave -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <!-- Partículas (corazones, pétalos, confeti, estrellas) -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===================== PANTALLA DE SORPRESA ===================== -->
+  <section id="intro" class="intro">
+    <div class="intro-inner">
+      <div class="gift" id="gift-box" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="170" height="170">
+          <defs>
+            <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd3e4"/><stop offset="1" stop-color="#f6a9c8"/>
+            </linearGradient>
+            <linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e5d6ff"/><stop offset="1" stop-color="#c3a8f3"/>
+            </linearGradient>
+            <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7e6b0"/><stop offset="1" stop-color="#d4af6a"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="184" rx="62" ry="8" fill="#c79bb5" opacity=".25"/>
+          <g class="gift-body">
+            <rect x="38" y="90" width="124" height="90" rx="10" fill="url(#gBody)"/>
+            <rect x="92" y="90" width="16" height="90" fill="url(#gGold)"/>
+          </g>
+          <g class="gift-lid">
+            <rect x="30" y="66" width="140" height="30" rx="9" fill="url(#gLid)"/>
+            <rect x="92" y="66" width="16" height="30" fill="url(#gGold)"/>
+            <path d="M100 66 C 70 20, 38 44, 100 66 Z" fill="url(#gGold)"/>
+            <path d="M100 66 C 130 20, 162 44, 100 66 Z" fill="url(#gGold)"/>
+            <circle cx="100" cy="64" r="8" fill="#f3dfa6" stroke="#d4af6a" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="intro-text">Tengo una pequeña sorpresa<br>para ti, Barbi <span class="heart-emoji">💗</span></p>
+
+      <button id="open-btn" class="btn-main" type="button">
+        <span class="btn-shine"></span>
+        <span class="btn-label">ABRIR MI REGALITO 🎁</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== EL REGALO ===================== -->
+  <main id="gift" class="gift-page" hidden>
+
+    <!-- Portada -->
+    <header class="hero">
+      <p class="eyebrow reveal-in" style="--d:.1s">Para ti, con muchísimo cariño</p>
+      <h1 class="hero-title reveal-in" style="--d:.3s">
+        <span class="t-small">Feliz Cumpleaños</span>
+        <span class="t-name" id="hero-name">Barbi</span>
+      </h1>
+      <div class="divider reveal-in" style="--d:.5s"><span></span><i>✦</i><span></span></div>
+
+      <figure class="arch-frame reveal-in" style="--d:.7s" id="hero-photo">
+        <div class="arch-border">
+          <img alt="" loading="eager" decoding="async">
+        </div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <span class="float-heart h1">💗</span><span class="float-heart h2">🌸</span>
+      </figure>
+
+      <a href="#mensaje" class="scroll-hint reveal-in" style="--d:1.1s" aria-label="Seguir bajando">
+        <span>Sigue bajando</span><i>⌄</i>
+      </a>
+    </header>
+
+    <!-- Mensaje -->
+    <section id="mensaje" class="card-section">
+      <article class="letter reveal">
+        <div class="letter-corner tl">❀</div><div class="letter-corner br">❀</div>
+        <h2 class="letter-title" id="msg-title"></h2>
+        <div id="msg-body" class="letter-body"></div>
+        <p class="letter-sign" id="msg-sign"></p>
+      </article>
+    </section>
+
+    <!-- Álbum -->
+    <section id="album" class="album-section">
+      <h2 class="section-title reveal"><span>Un álbum de recuerdos</span></h2>
+      <p class="section-sub reveal">Porque tu sonrisa merece quedarse guardada 🌷</p>
+
+      <div class="album" id="album-grid"></div>
+    </section>
+
+    <!-- Final -->
+    <footer class="finale">
+      <div class="finale-inner reveal">
+        <div class="divider"><span></span><i>♡</i><span></span></div>
+        <p class="final-phrase" id="final-phrase"></p>
+        <button id="more-confetti" class="btn-soft" type="button">Lanzar más confeti 🎉</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Botón de música -->
+  <button id="music-btn" class="music-btn" type="button" aria-pressed="false" aria-label="Activar música" hidden>
+    <span class="music-icon">♪</span>
+    <span class="music-text">Música</span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- Ver foto en grande -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lb-close" type="button" aria-label="Cerrar">✕</button>
+    <img alt="">
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
